@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIMS - Campus Inventory Management System</title>
+  <meta name="description" content="Centralized Inventory Management System for Campus Stores to track stock, process sales, and manage procurement.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div id="app" class="app-container" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <span class="brand-name">Campus Inventory Management System (CIMS)</span>
+      </div>
+
+      <!-- Logged In User Profile -->
+      <div class="user-profile-badge">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-fullname">Loading Name</span>
+          <span class="user-role" id="sidebar-role">Loading Role</span>
+        </div>
+      </div>
+
+      <!-- Role-based Navigation Menu Items -->
+      <nav class="nav-menu">
+        <div class="nav-item" data-role="all">
+          <a class="nav-link active" data-target="dashboard">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            Dashboard
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager-staff">
+          <a class="nav-link" data-target="inventory">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+            Stock Catalog
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager-staff">
+          <a class="nav-link" data-target="checkout">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            POS Checkout
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager-staff">
+          <a class="nav-link" data-target="sales-history">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            Sales History
+          </a>
+        </div>
+        <div class="nav-item" data-role="all">
+          <a class="nav-link" data-target="purchase-orders">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            Purchase Orders
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager-staff">
+          <a class="nav-link" data-target="suppliers">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            Suppliers Directory
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin">
+          <a class="nav-link" data-target="users">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Manage Users
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager">
+          <a class="nav-link" data-target="reports">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+            Reports
+          </a>
+        </div>
+        <div class="nav-item" data-role="admin-manager">
+          <a class="nav-link" data-target="audit-log">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            Audit Trail
+          </a>
+        </div>
+        <div class="nav-item" data-role="all">
+          <a class="nav-link" data-target="profile">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+            My Profile
+          </a>
+        </div>
+      </nav>
+
+      <!-- Theme Appearance Switcher -->
+      <div class="theme-toggle-container" style="padding: 10px 14px; border-top: 1px solid var(--card-border); margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <span style="font-size: 13px; color: var(--text-secondary); font-weight: 500;">Appearance</span>
+        <button id="theme-toggle-btn" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 11px; display: flex; align-items: center; gap: 6px;">
+          <span id="theme-toggle-icon">☀️</span> <span id="theme-toggle-text">Light</span>
+        </button>
+      </div>
+
+      <a class="nav-link logout-btn" id="logout-trigger" style="margin-top: 8px;">
+        <svg class="search-icon-svg" viewBox="0 0 24 24" style="position:static; width:18px; height:18px; fill:currentColor;"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+        Sign Out
+      </a>
+    </aside>
+
+    <!-- Main View Area -->
+    <main class="main-content">
+      
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="header-bar">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="page-title-desc" id="dashboard-date">Welcome back to Campus Stores</p>
+          </div>
+        </div>
+
+        <!-- System Notifications Board -->
+        <div id="dashboard-notifications-board" class="panel" style="display:none; padding:16px 20px; border-color:var(--primary); background:rgba(99, 102, 241, 0.05); margin-bottom:24px;">
+          <h3 style="font-size:14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">🔔 System Notifications & Alerts</h3>
+          <div id="dashboard-notifications-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="card-grid">
+          <div class="stats-card" id="card-products">
+            <div class="stats-info">
+              <h3>Total Products</h3>
+              <div class="stats-value" id="stat-products">0</div>
+            </div>
+            <div class="stats-icon icon-blue">📦</div>
+          </div>
+          <div class="stats-card alert-glow" id="card-alert-stock" style="box-shadow:none;">
+            <div class="stats-info">
+              <h3>Low Stock Alerts</h3>
+              <div class="stats-value" id="stat-lowstock" style="color:var(--danger);">0</div>
+            </div>
+            <div class="stats-icon icon-rose">⚠️</div>
+          </div>
+          <div class="stats-card" id="card-suppliers">
+            <div class="stats-info">
+              <h3 id="label-suppliers">Registered Suppliers</h3>
+              <div class="stats-value" id="stat-suppliers">0</div>
+            </div>
+            <div class="stats-icon icon-purple">🤝</div>
+          </div>
+          <div class="stats-card" id="card-sales">
+            <div class="stats-info">
+              <h3 id="label-sales">Sales Revenue</h3>
+              <div class="stats-value" id="stat-sales">$0.00</div>
+            </div>
+            <div class="stats-icon icon-green">💵</div>
+          </div>
+          <div class="stats-card" id="card-valuation">
+            <div class="stats-info">
+              <h3 id="label-valuation">Inventory Valuation</h3>
+              <div class="stats-value" id="stat-valuation">$0.00</div>
+            </div>
+            <div class="stats-icon icon-amber">💎</div>
+          </div>
+        </div>
+
+        <!-- Purchase Orders Status Summary (FR2) -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2>Procurement Status Summary (Purchase Orders)</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px;" id="dashboard-po-summary-grid">
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: var(--border-radius-md); text-align: center;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--warning); font-weight: 600;">Pending</div>
+              <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" id="po-summary-pending">0</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: var(--border-radius-md); text-align: center;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--primary); font-weight: 600;">Active</div>
+              <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" id="po-summary-active">0</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: var(--border-radius-md); text-align: center;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--success); font-weight: 600;">Completed</div>
+              <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" id="po-summary-completed">0</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--card-border); padding: 12px; border-radius: var(--border-radius-md); text-align: center;">
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--danger); font-weight: 600;">Rejected</div>
+              <div style="font-size: 24px; font-weight: 700; margin-top: 4px;" id="po-summary-rejected">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supplier Portal: Upcoming Deliveries Panel -->
+        <div class="panel" id="supplier-upcoming-deliveries-panel" style="display: none; margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2>Upcoming Deliveries</h2>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>PO ID</th>
+                  <th>Order Date</th>
+                  <th>Expected Delivery</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="supplier-upcoming-deliveries-list">
+                <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-secondary);">No upcoming deliveries.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Supplier Portal: Recent Activity Timeline Panel -->
+        <div class="panel" id="supplier-recent-activity-panel" style="display: none; margin-bottom: 24px;">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>Recent Activity</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-supplier-view-all-activity">View All Activity</button>
+          </div>
+          <div class="timeline-container" id="supplier-recent-activity-timeline" style="margin-top: 16px; display:flex; flex-direction:column; gap:16px;">
+            <!-- Timeline activities will be rendered dynamically -->
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;" id="dashboard-grid-container">
+          <!-- Recent Activity -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Recent Stock Activity</h2>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Total Amount</th>
+                    <th>Reason</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-activity">
+                  <tr><td colspan="6" style="text-align:center;">Loading recent logs...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Stock Alert Side Panel -->
+          <div class="panel" id="dashboard-reorder-panel">
+            <div class="panel-header">
+              <h2>Reorder Alert Panel</h2>
+            </div>
+            <div id="dashboard-stock-alerts-list" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Dynamic alert widgets -->
+              <p style="color:var(--text-secondary); text-align:center;">Checking stock thresholds...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INVENTORY CATALOG VIEW -->
+      <section id="view-inventory" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Stock Catalog</h1>
+            <p class="page-title-desc">Manage products, adjust stock quantities, and view categories</p>
+          </div>
+          <div class="action-row">
+            <div class="search-container">
+              <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" class="search-input" id="search-inventory" placeholder="Search catalog...">
+            </div>
+            <button class="btn btn-primary" id="btn-add-product-modal" data-role-req="Administrator,Manager">Add Product</button>
+            <button class="btn btn-secondary" id="btn-manage-categories-modal" data-role-req="Administrator,Manager">Categories</button>
+          </div>
+        </div>
+
+        <!-- Filters block for Stock Catalog -->
+        <div style="display:flex; gap:16px; align-items:center; margin-bottom:16px; flex-wrap:wrap; padding: 12px; background: var(--bg-card); border: 1px solid var(--card-border); border-radius: var(--border-radius-md);">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="filter-stock-level" style="font-size:13px; font-weight:600; color:var(--text-secondary); white-space:nowrap;">Stock Level:</label>
+            <select id="filter-stock-level" onchange="filterInventoryByStock(this.value)" style="padding:6px 12px; font-size:13px; border-radius:var(--border-radius-sm); border:1px solid var(--card-border); background:var(--bg-input); color:var(--text-primary); cursor:pointer;">
+              <option value="all">All Levels</option>
+              <option value="instock">In Stock</option>
+              <option value="lowstock">Low Stock</option>
+              <option value="outofstock">Out of Stock</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="filter-category" style="font-size:13px; font-weight:600; color:var(--text-secondary); white-space:nowrap;">Category:</label>
+            <select id="filter-category" onchange="filterInventoryByCategory(this.value)" style="padding:6px 12px; font-size:13px; border-radius:var(--border-radius-sm); border:1px solid var(--card-border); background:var(--bg-input); color:var(--text-primary); cursor:pointer;">
+              <!-- Dynamically populated options -->
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Reorder Level</th>
+                  <th>Unit Price</th>
+                  <th>Supplier</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-list-table">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. POS CHECKOUT VIEW -->
+      <section id="view-checkout" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>POS Checkout Panel</h1>
+            <p class="page-title-desc">Process walk-in checkouts and record store transactions</p>
+          </div>
+          <div class="search-container">
+            <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" class="search-input" id="search-pos-catalog" placeholder="Search products...">
+          </div>
+        </div>
+
+        <div class="pos-layout">
+          <!-- Catalog List -->
+          <div class="pos-catalog" id="pos-catalog-grid">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Checkout Cart -->
+          <div class="pos-cart">
+            <h2>Checkout Cart</h2>
+            <div class="cart-items" id="cart-items-list">
+              <!-- Cart items -->
+              <p style="color:var(--text-secondary); text-align:center; padding:20px;">Cart is empty. Click catalog items to add.</p>
+            </div>
+            
+            <div class="cart-total-row">
+              <span>Total</span>
+              <span id="cart-total-val">$0.00</span>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" id="btn-pos-checkout">Submit Checkout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PURCHASE ORDERS VIEW -->
+      <section id="view-purchase-orders" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Purchase Orders</h1>
+            <p class="page-title-desc">Track PO status, approve invoices, verify deliveries, and manage payments</p>
+          </div>
+          <button class="btn btn-primary" id="btn-new-po-modal" data-role-req="Administrator,Manager">Create PO</button>
+        </div>
+
+        <!-- Categorized Views for Purchase Orders Procurement Tracking -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; gap:8px;" id="po-tab-switcher">
+            <button class="btn btn-primary btn-sm" onclick="filterPOTable('All', this)">All</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterPOTable('Pending', this)">Pending</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterPOTable('Active', this)">Active</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterPOTable('Completed', this)">Completed</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterPOTable('Rejected', this)">Rejected</button>
+          </div>
+          <input type="text" id="search-pos" placeholder="Search purchase orders..." style="padding:8px 16px; font-size:13px; border-radius:var(--border-radius-sm); border:1px solid var(--card-border); background:var(--bg-input); color:var(--text-primary); width:240px;">
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>PO Code</th>
+                  <th>Order Date</th>
+                  <th>Supplier</th>
+                  <th>Status</th>
+                  <th>Invoice Status</th>
+                  <th>Payment Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="po-list-table">
+                <!-- Dynamic PO items -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SUPPLIERS VIEW -->
+      <section id="view-suppliers" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Supplier Directory</h1>
+            <p class="page-title-desc">Maintain primary manufacturer contacts and supply configurations</p>
+          </div>
+          <button class="btn btn-primary" id="btn-add-supplier-modal" data-role-req="Administrator,Manager">Add Supplier</button>
+        </div>
+
+        <div class="search-bar-row" style="margin-bottom:16px; display:flex; gap:12px;">
+          <input type="text" id="search-suppliers" placeholder="Search suppliers..." style="width:300px; padding:10px 14px; font-size:13px;">
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Supplier ID</th>
+                  <th>Supplier Name</th>
+                  <th>Contact Person</th>
+                  <th>Phone Number</th>
+                  <th>Email Address</th>
+                  <th>Supply Type</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="suppliers-list-table">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. USERS MANAGEMENT VIEW -->
+      <section id="view-users" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>User Accounts</h1>
+            <p class="page-title-desc">Administrate user profiles, assign roles (RBAC), and manage system access</p>
+          </div>
+          <button class="btn btn-primary" id="btn-add-user-modal">Add User</button>
+        </div>
+
+        <div class="panel">
+          <div style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+            <div class="search-container">
+              <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" class="search-input" id="search-users" placeholder="Search users...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Role</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Link to Supplier</th>
+                  <th>Access</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-list-table">
+                <!-- Dynamic user profiles -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. REPORTS VIEW -->
+      <section id="view-reports" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Reporting Center</h1>
+            <p class="page-title-desc">Generate operational spreadsheets, view valuation, and export CSV logs</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="stats-card" style="cursor:pointer;" id="btn-download-inv-csv">
+            <div class="stats-info">
+              <h3>Export Stock Inventory</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Download Excel / CSV report</p>
+            </div>
+            <div class="stats-icon icon-blue">📥</div>
+          </div>
+          <div class="stats-card" style="cursor:pointer;" id="btn-download-sales-csv">
+            <div class="stats-info">
+              <h3>Export Sales Log</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Download Excel / CSV report</p>
+            </div>
+            <div class="stats-icon icon-green">📥</div>
+          </div>
+          <div class="stats-card" style="cursor:pointer;" id="btn-download-po-csv">
+            <div class="stats-info">
+              <h3>Export Purchases Log</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Download Excel / CSV report</p>
+            </div>
+            <div class="stats-icon icon-purple">📥</div>
+          </div>
+        </div>
+
+        <!-- Render Report tables -->
+        <div class="panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 16px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; width:100%; justify-content:space-between;">
+              <div style="display:flex; gap:8px;" id="reports-tab-switcher">
+                <button class="btn btn-primary btn-sm" id="btn-report-val-tab">Stock Valuation</button>
+                <button class="btn btn-secondary btn-sm" id="btn-report-sales-tab">Sales Summary</button>
+                <button class="btn btn-secondary btn-sm" id="btn-report-po-tab">Purchases Log</button>
+              </div>
+              
+              <button class="btn btn-secondary btn-sm" id="btn-print-active-report" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px;">
+                <span>🖨️ Print / Export PDF</span>
+              </button>
+            </div>
+            
+            <div style="display:none; align-items:center; gap:8px;" id="reports-date-filters">
+              <div class="form-group" style="flex-direction:row; align-items:center; gap:6px;">
+                <label style="white-space:nowrap;">Start Date</label>
+                <input type="date" id="report-start-date" style="padding:6px 12px; font-size:12px;">
+              </div>
+              <div class="form-group" style="flex-direction:row; align-items:center; gap:6px;">
+                <label style="white-space:nowrap;">End Date</label>
+                <input type="date" id="report-end-date" style="padding:6px 12px; font-size:12px;">
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-run-report" style="padding:6px 14px;">Filter</button>
+            </div>
+          </div>
+          
+          <div class="table-responsive" id="reports-table-container">
+            <table>
+              <thead id="reports-table-head">
+                <!-- Dynamic Headers -->
+              </thead>
+              <tbody id="reports-table-body">
+                <!-- Dynamic Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. AUDIT TRAIL VIEW -->
+      <section id="view-audit-log" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Stock Audit Trail</h1>
+            <p class="page-title-desc">Trace complete history of product restocks, sales checkout, and manual adjustments</p>
+          </div>
+          <div class="search-container">
+            <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" class="search-input" id="search-audit-log" placeholder="Filter logs...">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Item Code</th>
+                  <th>Product Name</th>
+                  <th>Quantity</th>
+                  <th>Unit Cost ($)</th>
+                  <th>Adjustment Reason</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="audit-log-list-table">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. SALES HISTORY VIEW -->
+      <section id="view-sales-history" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>Sales Transaction History</h1>
+            <p class="page-title-desc">View past checkout transactions, reprint sales receipts, and review cash flows</p>
+          </div>
+          <div class="search-container">
+            <svg class="search-icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" class="search-input" id="search-sales-history" placeholder="Search by Transaction ID or Staff Name…">
+          </div>
+        </div>
+
+        <!-- Advanced Filter Controls Panel -->
+        <div class="panel" style="margin-bottom: 16px; padding: 16px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; width: 100%;">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; flex: 1;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="sales-filter-type" style="font-weight: 600; font-size: 14px; color: var(--text-primary); white-space: nowrap;">Filter By:</label>
+                <select id="sales-filter-type" class="form-control" style="width: 160px; padding: 8px 12px; font-size: 14px; height: 38px;">
+                  <option value="">-- Select Filter --</option>
+                  <option value="date_range">Date Range</option>
+                  <option value="txn_id">Transaction ID</option>
+                  <option value="recorded_by">Recorded By</option>
+                  <option value="revenue_amount">Revenue Amount</option>
+                </select>
+              </div>
+              
+              <!-- Dynamic Filter Inputs Wrapper -->
+              <div id="filter-input-container" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <!-- Dynamically loaded inputs -->
+              </div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+              <button id="btn-sales-filter-apply" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px; height: 38px;">Apply Filter</button>
+              <button id="btn-sales-filter-clear" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; height: 38px;">Clear Filter</button>
+            </div>
+          </div>
+          
+          <!-- Loading Indicator -->
+          <div id="sales-filter-loader" style="display: none; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--primary);">
+            <div class="spinner-small" style="width: 14px; height: 14px; border: 2px solid var(--primary); border-top-color: transparent; border-radius: 50%;"></div>
+            <span>Applying filters...</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Date & Time</th>
+                  <th>Total Revenue ($)</th>
+                  <th>Recorded By</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sales-history-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PERSONAL PROFILE VIEW -->
+      <section id="view-profile" class="view-section">
+        <div class="header-bar">
+          <div>
+            <h1>My Account Settings</h1>
+            <p class="page-title-desc">Update contact details and change password</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+          <!-- Profile update form -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Contact Information</h2>
+            </div>
+            <form id="form-update-profile">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label>Full Name</label>
+                <input type="text" id="profile-fullname" required>
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label>Email Address</label>
+                <input type="email" id="profile-email" required>
+              </div>
+              <div class="form-group" style="margin-bottom:24px;">
+                <label>Phone Number</label>
+                <input type="text" id="profile-phone">
+              </div>
+              <button class="btn btn-primary" type="submit">Save Profile</button>
+            </form>
+          </div>
+
+          <!-- Change password form -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Security / Change Password</h2>
+            </div>
+            <form id="form-change-password">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label>Current Password</label>
+                <input type="password" id="chg-pass-current" required>
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label>New Password</label>
+                <input type="password" id="chg-pass-new" required minlength="6">
+              </div>
+              <div class="form-group" style="margin-bottom:24px;">
+                <label>Confirm New Password</label>
+                <input type="password" id="chg-pass-confirm" required>
+              </div>
+              <button class="btn btn-primary" type="submit">Update Password</button>
+            </form>
+          </div>
+
+          <!-- Supplier Profile form (Supplier role only) -->
+          <div class="panel" id="panel-supplier-profile" style="display:none; grid-column: 1 / -1;">
+            <div class="panel-header">
+              <h2>Supplier Company Profile Settings</h2>
+            </div>
+            <form id="form-update-supplier-profile">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom:16px;">
+                <div class="form-group">
+                  <label>Contact Person Name</label>
+                  <input type="text" id="supp-profile-contact" required>
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="text" id="supp-profile-phone" required>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label>Email Address</label>
+                <input type="email" id="supp-profile-email" required>
+              </div>
+              <div class="form-group" style="margin-bottom:24px;">
+                <label>Business Address</label>
+                <textarea id="supp-profile-address" required placeholder="Business address..." style="min-height: 80px;"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Save Supplier Profile</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LOGIN MODULE WINDOW -->
+  <div id="login-overlay-container" class="login-overlay" style="display: none;">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-logo" style="margin: 0 auto; width: 50px; height: 50px; font-size: 24px;">C</div>
+        <h2>Sign In to CIMS</h2>
+        <p>Campus Stores Management Portal</p>
+      </div>
+
+      <form id="form-login" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="form-group">
+          <label for="login-username">Username or Email</label>
+          <input type="text" id="login-username" placeholder="e.g. admin" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+        
+        <div style="text-align: right; margin-top:-8px;">
+          <button type="button" class="btn-link" id="btn-forgot-password-trigger" style="font-size:12px;">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">Authenticate Access</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PASSWORD RESET MODAL -->
+  <div id="modal-forgot-password" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 400px;">
+      <span class="close-modal">&times;</span>
+      <h2>Reset Password</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:20px;">
+        Enter your email to request a secure password recovery.
+      </p>
+      
+      <form id="form-forgot-pass" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="forgot-email" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit Request</button>
+      </form>
+      
+      <!-- Reset execution panel (shown if reset token provided) -->
+      <div id="reset-token-demo-panel" style="display:none; margin-top:20px; padding:16px; background:var(--primary-glow); border-radius:var(--border-radius-md); border:1px solid var(--primary);">
+        <h4 style="margin-bottom:8px;">Demo Reset Flow Simulator</h4>
+        <p style="font-size:11px; margin-bottom:12px;">Since email triggers are mock, copy the generated token below to set a new password:</p>
+        <div style="font-family:monospace; background:rgba(0,0,0,0.3); padding:8px; border-radius:4px; margin-bottom:12px;" id="demo-reset-token-val"></div>
+        <form id="form-reset-pass" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label>Copy Token</label>
+            <input type="text" id="reset-token" required>
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="reset-new-password" required minlength="6">
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Set New Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES MANAGEMENT MODAL -->
+  <div id="modal-categories" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Category Directory</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:20px;">Create and manage inventory categories</p>
+      
+      <form id="form-category" style="display:flex; gap:16px; align-items:end; margin-bottom:24px;">
+        <input type="hidden" id="category-id">
+        <div class="form-group" style="flex:1;">
+          <label>Category Name</label>
+          <input type="text" id="category-name" required placeholder="e.g. Textbooks">
+        </div>
+        <div class="form-group" style="flex:2;">
+          <label>Description</label>
+          <input type="text" id="category-description" placeholder="A short description of category items">
+        </div>
+        <button class="btn btn-primary" type="submit" id="btn-save-category">Add</button>
+        <button class="btn btn-secondary" type="button" id="btn-cancel-edit-category" style="display:none;">Cancel</button>
+      </form>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Product Count</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="categories-list-table">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL (Add/Edit) -->
+  <div id="modal-product" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2 id="product-modal-title">Register Product</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:24px;">Enter item parameters below</p>
+      
+      <form id="form-product">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Product Code (SKU)</label>
+            <input type="text" id="prod-id" required placeholder="e.g. INV101">
+          </div>
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="prod-name" required placeholder="e.g. Mechanical Pencil">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="prod-categoryId" required>
+              <option value="">Select Category</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Primary Supplier</label>
+            <select id="prod-supplierId" required>
+              <option value="">Select Supplier</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Unit Price ($)</label>
+            <input type="number" id="prod-unitPrice" step="0.01" required min="0" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label>Reorder Threshold Level</label>
+            <input type="number" id="prod-reorderLevel" required min="0" value="10">
+          </div>
+          <div class="form-group" id="prod-qty-group">
+            <label>Initial Intake Quantity</label>
+            <input type="number" id="prod-quantity" min="0" value="0">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label>Description</label>
+          <textarea id="prod-description" placeholder="Technical specs or general information..."></textarea>
+        </div>
+        
+        <div class="action-row" style="justify-content:flex-end;">
+          <button class="btn btn-secondary close-modal-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADJUST STOCK QUANTITY MODAL -->
+  <div id="modal-adjust-stock" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 450px;">
+      <span class="close-modal">&times;</span>
+      <h2>Adjust Stock Quantity</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:20px;" id="adjust-prod-title">Product Name</p>
+      
+      <form id="form-adjust-stock">
+        <input type="hidden" id="adjust-prod-id">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label>New Quantity In-Stock</label>
+          <input type="number" id="adjust-quantity" required min="0">
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label>Adjustment Reason</label>
+          <select id="adjust-reason" required>
+            <option value="">Select Reason</option>
+            <option value="New shipment received">New shipment received</option>
+            <option value="Product restocking">Product restocking</option>
+            <option value="Damaged item removed">Damaged item removed</option>
+            <option value="Expired item removed">Expired item removed</option>
+            <option value="Inventory adjustment or correction">Inventory adjustment/correction</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label>Notes / Audit Trail Description</label>
+          <textarea id="adjust-notes" placeholder="Optional details..."></textarea>
+        </div>
+        
+        <div class="action-row" style="justify-content:flex-end;">
+          <button class="btn btn-secondary close-modal-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Submit Adjustment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NEW PURCHASE ORDER MODAL -->
+  <div id="modal-new-po" class="modal-overlay" style="display: none;">
+    <div class="modal-content wide">
+      <span class="close-modal">&times;</span>
+      <h2>Issue Purchase Order</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:24px;">Create procurement request to suppliers</p>
+      
+      <form id="form-po">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Select Supplier</label>
+            <select id="po-supplierId" required>
+              <option value="">Select Supplier</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Expected Delivery Date</label>
+            <input type="date" id="po-expectedDeliveryDate">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 16px; margin-bottom: 20px;">
+          <label>Message to Supplier / Procurement Officer Note</label>
+          <input type="text" id="po-officerMessage" placeholder="Optional instruction/message to the supplier...">
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:16px; margin-bottom:12px; border-bottom:1px solid var(--card-border); padding-bottom:8px;">Order Items</h3>
+          
+          <div id="po-items-rows-container">
+            <!-- Dynamically generated select item row -->
+          </div>
+          
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-po-add-item-row" style="margin-top:12px;">+ Add Product Row</button>
+        </div>
+
+        <div class="action-row" style="justify-content:flex-end;">
+          <button class="btn btn-secondary close-modal-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Issue Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PURCHASE ORDER DETAILS MODAL (State Machine Actions) -->
+  <div id="modal-po-details" class="modal-overlay" style="display: none;">
+    <div class="modal-content wide">
+      <span class="close-modal">&times;</span>
+      <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:24px;">
+        <div>
+          <h2 id="po-detail-title">Purchase Order Details</h2>
+          <p style="color:var(--text-secondary); font-size:13px; margin-top:4px;" id="po-detail-subtitle">Loading...</p>
+        </div>
+        <div id="po-detail-status-badge">
+          <!-- Status Badge -->
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;" id="po-detail-grids">
+        <!-- Dyn populated metadata -->
+      </div>
+
+      <!-- PO Items table -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="margin-bottom:12px; font-size:15px;">Procured Items</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Unit Cost ($)</th>
+                <th>Total ($)</th>
+              </tr>
+            </thead>
+            <tbody id="po-detail-items-table">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STATE MACHINE WORKFLOW CONTROL ACTIONS (Dynamic depending on role and current PO state) -->
+      <div id="po-workflow-panel" class="panel" style="display:none; padding:20px; border-color:var(--primary); background:rgba(99, 102, 241, 0.05);">
+        <h3 style="margin-bottom:12px; font-size:15px;" id="workflow-action-title">Procurement Workflow Operations</h3>
+        <div id="workflow-action-controls" class="action-row">
+          <!-- Dynamic control buttons and forms -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLIER MODAL (Add/Edit) -->
+  <div id="modal-supplier" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2 id="supplier-modal-title">Register Supplier</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:24px;">Add partner supplier profile details</p>
+      
+      <form id="form-supplier">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Supplier ID</label>
+            <input type="text" id="supp-id" required placeholder="e.g. SUP004">
+          </div>
+          <div class="form-group">
+            <label>Company / Supplier Name</label>
+            <input type="text" id="supp-name" required placeholder="e.g. Apex Office Supplies">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Contact Person Name</label>
+            <input type="text" id="supp-contact" placeholder="e.g. Sarah Connor">
+          </div>
+          <div class="form-group">
+            <label>Supply Category Label</label>
+            <input type="text" id="supp-category" placeholder="e.g. Stationery / Furniture">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="supp-phone" placeholder="e.g. +1-555-0211">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="supp-email" placeholder="e.g. accounts@apex.com">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label>Business Address</label>
+          <textarea id="supp-address" placeholder="Physical office or distribution depot address..."></textarea>
+        </div>
+
+        <div class="action-row" style="justify-content:flex-end;">
+          <button class="btn btn-secondary close-modal-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- USER MODAL (Add/Edit) -->
+  <div id="modal-user" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2 id="user-modal-title">Register User Account</h2>
+      <p style="color:var(--text-secondary); font-size:13px; margin-top:4px; margin-bottom:24px;">Create or edit authorized personnel profiles</p>
+      
+      <form id="form-user">
+        <input type="hidden" id="user-edit-id">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="user-username" required placeholder="e.g. mclara">
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="user-fullName" required placeholder="e.g. Clara Morgan">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="user-email" required placeholder="e.g. clara@campus.edu">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="user-phone" placeholder="e.g. +1-555-0155">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>System Role (RBAC)</label>
+            <select id="user-role" required>
+              <option value="Staff">Staff (POS / View Catalog)</option>
+              <option value="Manager">Manager (PO / Stock / Directory)</option>
+              <option value="Administrator">Administrator (Unrestricted Admin)</option>
+              <option value="Supplier">Supplier (External Supplier Portal)</option>
+            </select>
+          </div>
+          <div class="form-group" id="user-supplierId-group" style="display:none;">
+            <label>Link to Supplier Profile</label>
+            <select id="user-supplierId">
+              <option value="">Select Supplier Account</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:24px;" id="user-password-group">
+          <label id="user-password-label">Password</label>
+          <input type="password" id="user-password" required minlength="6" placeholder="••••••">
+          <p id="user-password-help" style="font-size:11px; color:var(--text-secondary); margin-top:4px; display:none;">Leave blank to keep existing password.</p>
+        </div>
+
+        <div class="action-row" style="justify-content:flex-end;">
+          <button class="btn btn-secondary close-modal-btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save User Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SALES RECEIPT MODAL -->
+  <div id="modal-sale-receipt" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 420px; font-family: 'Courier New', Courier, monospace; color:#000; background:#fff; padding: 24px; border-radius: var(--border-radius-md);">
+      <span class="close-modal" style="color:#000; font-family: 'Inter', sans-serif;">&times;</span>
+      <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:12px; margin-bottom:16px;">
+        <h3 style="color:#000; font-family:inherit; font-weight:700; margin-bottom:4px;">CAMPUS STORE CIMS</h3>
+        <p style="font-size:12px; margin-top:4px;">University Retail Operations</p>
+      </div>
+      <div style="font-size:12px; line-height:1.6; margin-bottom:16px;">
+        <p><strong>Receipt ID:</strong> <span id="receipt-id">SALXXXX</span></p>
+        <p><strong>Date:</strong> <span id="receipt-date">2026-07-06 12:00</span></p>
+        <p><strong>Cashier:</strong> <span id="receipt-cashier">Mark Jones</span></p>
+      </div>
+      <table style="width:100%; font-size:12px; border-bottom:1px dashed #000; margin-bottom:16px; border-collapse:collapse;">
+        <thead>
+          <tr style="border-bottom:1px solid #000;">
+            <th style="color:#000; padding:6px 0; text-align:left; font-family:inherit; border-bottom: 1px solid #000;">Item</th>
+            <th style="color:#000; padding:6px 0; text-align:center; font-family:inherit; border-bottom: 1px solid #000;">Qty</th>
+            <th style="color:#000; padding:6px 0; text-align:right; font-family:inherit; border-bottom: 1px solid #000;">Total</th>
+          </tr>
+        </thead>
+        <tbody id="receipt-items-body" style="font-family:inherit;">
+          <!-- Dynamic rows -->
+        </tbody>
+      </table>
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px; margin-bottom:24px;">
+        <span>TOTAL AMOUNT</span>
+        <span id="receipt-total">$0.00</span>
+      </div>
+      <div style="text-align:center; font-size:11px; margin-bottom:20px;">
+        <p>Thank you for shopping at Campus Stores!</p>
+        <p style="margin-top:4px;">*** Customer Copy ***</p>
+      </div>
+      <button class="btn btn-primary" style="width:100%; font-family:'Inter', sans-serif;" id="btn-print-receipt">Print Receipt</button>
+    </div>
+  </div>
+
+  <!-- SUPPLIER ACTIVITY HISTORY MODAL -->
+  <div id="modal-supplier-activity-history" class="modal-overlay" style="display: none;">
+    <div class="modal-content wide">
+      <span class="close-modal">&times;</span>
+      <div style="margin-bottom:24px;">
+        <h2>Activity History</h2>
+        <p style="color:var(--text-secondary); font-size:13px; margin-top:4px;">A complete log of your procurement transactions and portal activities.</p>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="panel" style="padding:16px; margin-bottom:24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; background:rgba(255, 255, 255, 0.02);">
+        <div style="flex-grow:1; min-width:200px;">
+          <input type="text" id="search-supplier-activities" placeholder="Search activities..." style="width:100%; padding:10px; font-size:13px;">
+        </div>
+        <div style="width:150px;">
+          <select id="filter-supplier-activity-type" style="width:100%; padding:10px; font-size:13px;">
+            <option value="">All Types</option>
+            <option value="po_accepted">PO Accepted</option>
+            <option value="po_rejected">PO Rejected</option>
+            <option value="delivery_status_updated">Delivery Update</option>
+            <option value="invoice_uploaded">Invoice Uploaded</option>
+            <option value="invoice_approved">Invoice Approved</option>
+            <option value="payment_received">Payment Received</option>
+            <option value="po_completed">PO Completed</option>
+            <option value="profile_updated">Profile Updated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Activities Feed inside Modal -->
+      <div class="timeline-container" id="modal-supplier-activity-timeline" style="max-height: 400px; overflow-y: auto; padding: 4px; display:flex; flex-direction:column; gap:16px;">
+        <!-- Dynamically populated timeline -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-holder"></div>
+
+  <!-- Global scripts -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

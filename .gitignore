@@ -1,0 +1,5 @@
+cims.db
+api/cims.db
+.DS_Store
+uploads/*
+!uploads/.gitkeep
